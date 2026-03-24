@@ -1,0 +1,15 @@
+version: "3.9"
+services:
+  ollama-server:
+    build: .
+    container_name: ollama_schulung
+    ports:
+      - "11434:11434"
+    environment:
+      OLLAMA_ORIGINS: "*"
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  ollama_data:

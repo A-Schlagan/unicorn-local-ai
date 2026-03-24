@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Unicorn AI - Python Edition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="header">🦄 Unicorn AI</div>
+    <div class="chat-box" id="chatBox">
+        <div class="message ai-msg">Hey. Was gibt's?</div>
+        <div class="spinner-container" id="loadingSpinner">
+            <div class="spinner"></div>
+        </div>
+    </div>
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Frage eintippen..." onkeypress="handleKeyPress(event)">
+        <button onclick="sendeAnfrage()">Senden ✨</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
