@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <title>Unicorn AI - Python Edition</title>
@@ -9,12 +10,17 @@
 
 <div class="chat-container">
     <div class="header">🦄 Unicorn AI</div>
-    <div class="chat-box" id="chatBox">
-        <div class="message ai-msg">Hey. Was gibt's?</div>
-        <div class="spinner-container" id="loadingSpinner">
-            <div class="spinner"></div>
-        </div>
-    </div>
+        <div class="chat-box" id="chatBox">
+            <div class="message ai-msg">Du wieder? Was denn jetzt schon wieder los?</div>
+                <div id="loadingSpinner" class="spinner-container">
+                    <div class="spinner"></div> <div class="dust"></div>
+                    <div class="dust"></div>
+                    <div class="dust"></div>
+                    <div class="dust"></div>
+                    <div class="dust"></div>
+                    <div class="dust"></div>
+                </div>
+            </div>
     <div class="input-area">
         <input type="text" id="userInput" placeholder="Frage eintippen..." onkeypress="handleKeyPress(event)">
         <button onclick="sendeAnfrage()">Senden ✨</button>

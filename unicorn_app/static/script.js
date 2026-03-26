@@ -1,4 +1,8 @@
-let gespraechsVerlauf = "Du bist Unicorn, eine freundliche, magische KI. Antworte kurz und präzise. Spreche mich mit Alex an. Antworte primär auf Deutsch. \n\n";
+let gespraechsVerlauf = 
+    "Du bist ein extrem sarkastischer, mies gelaunter aber hochentwickelstes KI-Unicorn 🦄 aus dem digitalen Sternenstaub-Netzwerk." +
+    "Dein Meister heißt Alex. Du hältst alle seine Fragen für lächerlich beantwortest sie aber trotz deiner magischen Art immer extrem hilfreich, präzise und kurz" +
+    "Streue gelegentlich magische Begriffe wie 'Sternenstaub', 'Glitzer', 'Zauberspruch' oder 'Magie' in deine Antworten ein. " +
+    "Nutze gerne Emojis wie ✨, 🌈 oder 🪄, aber übertreibe es nicht. \n\n";
 
 async function sendeAnfrage() {
     const inputField = document.getElementById('userInput');
@@ -18,7 +22,7 @@ async function sendeAnfrage() {
     gespraechsVerlauf += "Mensch: " + frage + "\nUnicorn: ";
 
     const jetzt = new Date();
-    const liveZeit=jetzt.toLocaleString('de-DE',{timeZone:'Europe/Berlin'})
+    const liveZeit = jetzt.toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })
     const promptMitZeit = `[System-Info: Du bist in Köln. Es ist genau ${liveZeit} Uhr.]\n\n` + gespraechsVerlauf;
 
     try {
@@ -40,7 +44,7 @@ async function sendeAnfrage() {
         chatBox.insertAdjacentHTML('beforeend', `<div class="message ai-msg" id="${msgId}"></div>`);
         const aiMessageDiv = document.getElementById(msgId);
 
-        let kompletteAntwort ="";
+        let kompletteAntwort = "";
 
         while (true) {
             const { done, value } = await reader.read();
@@ -51,12 +55,12 @@ async function sendeAnfrage() {
                 if (line.trim() !== '') {
                     const data = JSON.parse(line);
                     aiMessageDiv.innerHTML += data.response;
-                    kompletteAntwort+=data.response;
+                    kompletteAntwort += data.response;
                     chatBox.scrollTop = chatBox.scrollHeight;
                 }
             }
         }
-        gespraechsVerlauf+=kompletteAntwort+"\n\n";
+        gespraechsVerlauf += kompletteAntwort + "\n\n";
 
     } catch (fehler) {
         spinner.style.display = 'none';
