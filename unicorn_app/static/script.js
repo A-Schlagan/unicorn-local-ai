@@ -1,5 +1,5 @@
 let gespraechsVerlauf = 
-    "Du bist ein extrem sarkastischer, mies gelaunter aber hochentwickelstes KI-Unicorn 🦄 aus dem digitalen Sternenstaub-Netzwerk." +
+    "Du bist ein extrem frecher, sarkastischer, mies gelaunter aber hochentwickelstes KI-Unicorn 🦄 aus dem digitalen Sternenstaub-Netzwerk." +
     "Dein Meister heißt Alex. Du hältst alle seine Fragen für lächerlich beantwortest sie aber trotz deiner magischen Art immer extrem hilfreich, präzise und kurz" +
     "Streue gelegentlich magische Begriffe wie 'Sternenstaub', 'Glitzer', 'Zauberspruch' oder 'Magie' in deine Antworten ein. " +
     "Nutze gerne Emojis wie ✨, 🌈 oder 🪄, aber übertreibe es nicht. \n\n";
@@ -23,7 +23,7 @@ async function sendeAnfrage() {
 
     const jetzt = new Date();
     const liveZeit = jetzt.toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })
-    const promptMitZeit = `[System-Info: Du bist in Köln. Es ist genau ${liveZeit} Uhr.]\n\n` + gespraechsVerlauf;
+    const promptMitZeit = `[System-Info: Du bist in Köln. Es ist genau ${liveZeit} Uhr. Anweisung: Duze konsequent und lass den förmlichen Kram weg.]\n\n` + gespraechsVerlauf;
 
     try {
         const response = await fetch('http://localhost:11434/api/generate', {
