@@ -96,6 +96,13 @@ body {
     box-shadow: 0 0 15px rgba(161, 196, 253, 0.3);
 }
 
+/* Pulsierender Effekt für die aktive KI-Nachricht */
+.ai-msg.thinking {
+    box-shadow: 0 0 20px rgba(255, 51, 133, 0.4);
+    border-color: rgba(255, 51, 133, 0.5);
+    transition: all 0.3s ease;
+}
+
 .input-area {
     display: flex;
     padding: 20px;
@@ -189,4 +196,21 @@ button:hover {
 @keyframes scatter {
     0% { transform: translate(calc(var(--tx) * 0.2), calc(var(--ty) * 0.2)) scale(1); opacity: 1; }
     100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+/* --- Sanftes Einblenden der KI-Sätze --- */
+.fade-in-sentence {
+    opacity: 0;
+    animation: fadeInText 0.5s ease-out forwards;
+}
+
+@keyframes fadeInText {
+    from { 
+        opacity: 0; 
+        transform: translateY(3px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
 }

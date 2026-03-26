@@ -43,20 +43,46 @@ async function sendeAnfrage() {
         const msgId = "msg-" + Date.now();
         chatBox.insertAdjacentHTML('beforeend', `<div class="message ai-msg" id="${msgId}"></div>`);
         const aiMessageDiv = document.getElementById(msgId);
+        aiMessageDiv.classList.add('thinking');
 
         let kompletteAntwort = "";
+        let satzPuffer = "";
 
         while (true) {
             const { done, value } = await reader.read();
-            if (done) break;
+            if (done) {
+                if (satzPuffer.trim() !== "") {
+                    aiMessageDiv.insertAdjacentHTML('beforeend', `<span class="fade-in-sentence">${satzPuffer}</span>`);
+                }
+                aiMessageDiv.classList.remove('thinking'); 
+                spinner.style.display = 'none'; 
+                break; 
+            }
+
             const chunk = decoder.decode(value, { stream: true });
             const lines = chunk.split('\n');
+
             for (const line of lines) {
                 if (line.trim() !== '') {
                     const data = JSON.parse(line);
-                    aiMessageDiv.innerHTML += data.response;
                     kompletteAntwort += data.response;
-                    chatBox.scrollTop = chatBox.scrollHeight;
+                    satzPuffer+= data.response
+
+                    let letztesSatzzeichen = Math.max(
+                        satzPuffer.lastIndexOf('.'),
+                        satzPuffer.lastIndexOf('!'),
+                        satzPuffer.lastIndexOf('?'),
+                        satzPuffer.lastIndexOf('\n')
+                    );
+                    if (letztesSatzzeichen !== -1) {
+                        let fertigerSatz = satzPuffer.substring(0, letztesSatzzeichen + 1);
+                        let restlichesWort = satzPuffer.substring(letztesSatzzeichen + 1);
+
+                        aiMessageDiv.insertAdjacentHTML('beforeend', `<span class="fade-in-sentence">${fertigerSatz}</span>`);
+                        
+                        satzPuffer = restlichesWort; 
+                        chatBox.scrollTop = chatBox.scrollHeight; 
+                    }
                 }
             }
         }
