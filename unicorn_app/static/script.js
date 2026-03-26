@@ -1,3 +1,5 @@
+let gespraechsVerlauf = "Du bist Unicorn, eine freundliche, magische KI. Antworte kurz und präzise. Spreche mich mit Alex an. Antworte primär auf Deutsch. \n\n";
+
 async function sendeAnfrage() {
     const inputField = document.getElementById('userInput');
     const chatBox = document.getElementById('chatBox');
@@ -13,6 +15,11 @@ async function sendeAnfrage() {
     inputField.value = '';
     spinner.style.display = 'block';
     chatBox.scrollTop = chatBox.scrollHeight;
+    gespraechsVerlauf += "Mensch: " + frage + "\nUnicorn: ";
+
+    const jetzt = new Date();
+    const liveZeit=jetzt.toLocaleString('de-DE',{timeZone:'Europe/Berlin'})
+    const promptMitZeit = `[System-Info: Du bist in Köln. Es ist genau ${liveZeit} Uhr.]\n\n` + gespraechsVerlauf;
 
     try {
         const response = await fetch('http://localhost:11434/api/generate', {
@@ -20,7 +27,7 @@ async function sendeAnfrage() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 model: "qwen2.5:7b",
-                prompt: frage,
+                prompt: promptMitZeit,
                 stream: true
             })
         });
@@ -33,6 +40,8 @@ async function sendeAnfrage() {
         chatBox.insertAdjacentHTML('beforeend', `<div class="message ai-msg" id="${msgId}"></div>`);
         const aiMessageDiv = document.getElementById(msgId);
 
+        let kompletteAntwort ="";
+
         while (true) {
             const { done, value } = await reader.read();
             if (done) break;
@@ -42,10 +51,13 @@ async function sendeAnfrage() {
                 if (line.trim() !== '') {
                     const data = JSON.parse(line);
                     aiMessageDiv.innerHTML += data.response;
+                    kompletteAntwort+=data.response;
                     chatBox.scrollTop = chatBox.scrollHeight;
                 }
             }
         }
+        gespraechsVerlauf+=kompletteAntwort+"\n\n";
+
     } catch (fehler) {
         spinner.style.display = 'none';
         chatBox.insertAdjacentHTML('beforeend', `<div class="message ai-msg">Fehler: Keine Verbindung zu Docker.</div>`);
